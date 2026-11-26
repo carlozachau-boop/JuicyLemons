@@ -131,9 +131,9 @@ function tick(now){requestAnimationFrame(tick);if(!vis||document.hidden){t0=now-
  const k=t>=SEG*3?2:Math.floor(t/SEG);if(k!==last){wks.forEach((w,i)=>w.classList.toggle('on',i===k));last=k}
  if(dc)dc.textContent=Math.max(1,Math.ceil(p*21));}
 setTimeout(start,2600);})();
-// ---- Sign-ups -> Maria's Notion (via a Make.com webhook) ----
-// Paste the Make webhook URL between the quotes. Empty = forms work as before, nothing is sent.
-const JL_HOOK='';
+// ---- Sign-ups -> Maria's email via Google Apps Script (see /google-apps-script/Code.gs) ----
+// Paste the Apps Script Web app URL between the quotes. Empty = forms work as before, nothing is sent.
+const JL_HOOK='https://script.google.com/a/macros/juicylemons.de/s/AKfycbwVXhJKQNccrt2lGUtwefj9n1jSrAxnRj5tCEJwFimdWH0_96N1LpSFeZ7En1zYnWZT9A/exec';
 (function(){if(!JL_HOOK)return;
 const page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
 const okOf=f=>f.id==='nlf'?document.getElementById('nlok'):f.id==='popf'?document.getElementById('popok'):f.id==='rp2'?document.getElementById('rdone'):f.querySelector('.ok');

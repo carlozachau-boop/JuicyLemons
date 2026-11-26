@@ -131,9 +131,9 @@ function tick(now){requestAnimationFrame(tick);if(!vis||document.hidden){t0=now-
  const k=t>=SEG*3?2:Math.floor(t/SEG);if(k!==last){wks.forEach((w,i)=>w.classList.toggle('on',i===k));last=k}
  if(dc)dc.textContent=Math.max(1,Math.ceil(p*21));}
 setTimeout(start,2600);})();
-// ---- Sign-ups -> Maria's Notion (via a Make.com webhook) ----
-// Paste the Make webhook URL between the quotes. Empty = forms work as before, nothing is sent.
-const JL_HOOK='https://hook.eu1.make.com/cgnfl1z1bj3eat2zhj1safayfr6bwff6';
+// ---- Sign-ups -> Maria's email via Google Apps Script (see /google-apps-script/Code.gs) ----
+// Paste the Apps Script Web app URL between the quotes. Empty = forms work as before, nothing is sent.
+const JL_HOOK='https://script.google.com/a/macros/juicylemons.de/s/AKfycbwVXhJKQNccrt2lGUtwefj9n1jSrAxnRj5tCEJwFimdWH0_96N1LpSFeZ7En1zYnWZT9A/exec';
 (function(){if(!JL_HOOK)return;
 document.querySelectorAll('form').forEach(f=>{const h=document.createElement('input');h.type='text';h.name='jl_website';h.tabIndex=-1;h.autocomplete='off';h.setAttribute('aria-hidden','true');h.className='jl-hp';f.appendChild(h)});
 const page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
